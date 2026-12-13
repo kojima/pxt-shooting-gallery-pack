@@ -22,7 +22,8 @@ namespace shooting_gallery {
     //% group="射的"
     //% weight=100
     export function shootBullet(x: number, y: number, kind: number, frames: Image[], frameInterval: number) {
-        const s = sprites.create(null, kind);
+        const s = sprites.create(frames.length > 0 ? frames[0] : img``, kind);
+        s.setPosition(x, y);
         animation.runImageAnimation(s, frames, frameInterval, false);
         control.setInterval(
             () => {
