@@ -63,20 +63,23 @@ namespace shooting_gallery {
     }
 
     /**
-     * HPステータスバーをスプライトに設定する
+     * ステータスバーをスプライトに設定する
      */
-    //% block="HPステータスバーをスプライト%sprite=variables_get(mySprite) に設定する || (幅: %width , 高さ: %height, オフセット: %offset, 前景色: %fill, 背景色: %background, 遷移色: %transition)"
+    //% block="ステータスバーをスプライト%sprite=variables_get(mySprite) に設定する || (幅: %width , 高さ: %height, オフセット: %offset, 前景色: %fill, 背景色: %background, 遷移色: %transition)"
     //% expandableArgumentMode="toggle"
     //% inlineInputMode=inline
     //% width.defl=20
     //% height.defl=4
     //% offset.defl=4
+    //% fill.defl=7
+    //% background.defl=2
+    //% transition.defl=3
     //% fill.shadow=colorindexpicker
     //% background.shadow=colorindexpicker
     //% transition.shadow=colorindexpicker
-    //% group="HPステータスバー"
+    //% group="ステータスバー"
     //% weight=94
-    export function setHPStatusBarToSprite(sprite: Sprite, width: number = 20, height: number = 4, offset: number = 4, fill: number = 0, background: number = 1, transition: number = 2) {
+    export function setStatusBarToSprite(sprite: Sprite, width: number = 20, height: number = 4, offset: number = 4, fill: number = 7, background: number = 2, transition: number = 3) {
         let statusbar = statusbars.create(width, height, StatusBarKind.Health)
         statusbar.attachToSprite(sprite)
         statusbar.setOffsetPadding(0, offset)
@@ -85,13 +88,13 @@ namespace shooting_gallery {
     }
 
     /**
-     * スプライトのHPステータスバーの値を変える
+     * スプライトのステータスバーの値を変える
      */
-    //% block="スプライト%sprite=variables_get(mySprite) のHPステータスバーの値を%value だけ変える"
+    //% block="スプライト%sprite=variables_get(mySprite) のステータスバーの値を%value だけ変える"
     //% value.defl=-10
-    //% group="HPステータスバー"
+    //% group="ステータスバー"
     //% weight=92
-    export function changeHPStatusBarValue(sprite: Sprite, value: number = -10) {
+    export function changeStatusBarValue(sprite: Sprite, value: number = -10) {
         const statusbar = statusbars.getStatusBarAttachedTo(StatusBarKind.Health, sprite);
         if (statusbar) {
             if (value > 0) {
@@ -103,14 +106,14 @@ namespace shooting_gallery {
     }
 
     /**
-     * HPステータスバーがゼロになったとき
+     * ステータスバーがゼロになったとき
      */
-    //% block="HPステータスバーがゼロになったとき"
+    //% block="ステータスバーがゼロになったとき"
     //% draggableParameters="reporter"
-    //% group="HPステータスバー"
+    //% group="ステータスバー"
     //% weight=91
-    export function onHPStatusBarZero(handler: (sprite: Sprite, kind: number) => void) {
-        const dataKey = `${stateNamespace}_on_hp_zero`;
+    export function onStatusBarZero(handler: (sprite: Sprite, kind: number) => void) {
+        const dataKey = `${stateNamespace}_on_status_value_zero`;
         let handlers = game.currentScene().data[dataKey] as ((sprite: Sprite, spriteKind: number) => void)[];
         if (!handlers) {
             handlers = game.currentScene().data[dataKey] = [] as ((sprite: Sprite, spriteKind: number) => void)[];
@@ -119,7 +122,7 @@ namespace shooting_gallery {
     }
 
     statusbars.onZero(StatusBarKind.Health, (statusbar: StatusBarSprite) => {
-        const dataKey = `${stateNamespace}_on_hp_zero`;
+        const dataKey = `${stateNamespace}_on_status_value_zero`;
         const handlers = (game.currentScene().data[dataKey] || []) as ((sprite: Sprite, spriteKind: number) => void)[]
         for (let i = 0; i < handlers.length; i++) {
             const handler = handlers[i];
@@ -129,11 +132,11 @@ namespace shooting_gallery {
     })
 
     /**
-     * スプライトのHPを取得する
+     * スプライトのステータスバーの値を取得する
      */
-    //% block="%sprite1=variables_get(mySprite) のHPの値"
+    //% block="%sprite=variables_get(mySprite) のステータスバーの値"
     //% weight=90
-    export function getHpStatusValue(sprite: Sprite): number {
+    export function getStatusValue(sprite: Sprite): number {
         const s = statusbars.getStatusBarAttachedTo(StatusBarKind.Health, sprite);
         return s.value;
     }
