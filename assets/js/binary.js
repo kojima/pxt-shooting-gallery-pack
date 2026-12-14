@@ -1,4 +1,4 @@
-// meta={"simUrl":"https://trg-arcade.userpxt.io/v4.1.34/---simulator","cdnUrl":"https://cdn.makecode.com","version":"1.0.0","target":"arcade","targetVersion":"4.1.34","repo":"kojima/pxt-shooting-gallery-pack"}
+// meta={"simUrl":"https://trg-arcade.userpxt.io/v4.1.34/---simulator","cdnUrl":"https://cdn.makecode.com","version":"1.0.1","target":"arcade","targetVersion":"4.1.34","repo":"kojima/pxt-shooting-gallery-pack"}
 // total=1756554 new=2.70% cached=68.19% other=29.10%
 (function (ectx) {
 'use strict';
@@ -493,7 +493,7 @@ const pxsim_pxtrt = pxsim.pxtrt;
 const pxsim_numops = pxsim.numops;
 
 
-function _main___P86760(s) {
+function _main___P89640(s) {
 let r0 = s.r0, step = s.pc;
 s.pc = -1;
 
@@ -962,10 +962,10 @@ switch (step) {
     s.tmp_0 = r0;
     r0 = pxsim_String__concat(s.tmp_0, "_ON_DISPLAY_UPDATE");
     globals.POST_PROCESS_HANDLERS_KEY___53055 = (r0);
-    globals.stateNamespace___86368 = ("__shooting_gallery_pack");
+    globals.stateNamespace___89244 = ("__shooting_gallery_pack");
     s.tmp_0 = statusbars_onZero__P50423_mk(s);
     s.tmp_0.arg0 = globals.Health___50361;
-    s.tmp_0.arg1 = shooting_gallery_inline__P86553;
+    s.tmp_0.arg1 = shooting_gallery_inline__P89433;
     s.callLocIdx = 73; s.pc = 46; return s.tmp_0;
   case 46:
     r0 = s.retval;
@@ -973,13 +973,13 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-_main___P86760.info = {"start":0,"length":0,"line":0,"column":0,"endLine":0,"endColumn":0,"fileName":"main.ts","functionName":"<main>","argumentNames":[]}
-_main___P86760.continuations = [ 42,43,44,45 ]
+_main___P89640.info = {"start":0,"length":0,"line":0,"column":0,"endLine":0,"endColumn":0,"fileName":"main.ts","functionName":"<main>","argumentNames":[]}
+_main___P89640.continuations = [ 42,43,44,45 ]
 
-function _main___P86760_mk(s) {
+function _main___P89640_mk(s) {
     checkStack(s.depth);
     return {
-        parent: s, fn: _main___P86760, depth: s.depth + 1,
+        parent: s, fn: _main___P89640, depth: s.depth + 1,
         pc: 0, retval: undefined, r0: undefined, overwrittenPC: false, lambdaArgs: null,
   tmp_0: undefined,
   tmp_1: undefined,
@@ -1491,7 +1491,7 @@ function gameOverConfig_inline__P51025_mk(s) {
 
 
 
-function shooting_gallery_inline__P86553(s) {
+function shooting_gallery_inline__P89433(s) {
 let r0 = s.r0, step = s.pc;
 s.pc = -1;
 
@@ -1501,30 +1501,30 @@ if (yieldSteps-- < 0 && maybeYield(s, step, r0) || runtime !== pxsim.runtime) re
 switch (step) {
   case 0:
 
-    s.dataKey___86555 = undefined;
-    s.handlers___86563 = undefined;
-    s.i___86572 = undefined;
-    s.handler___86578 = undefined;
-    s.sprite___86582 = undefined;
+    s.dataKey___89435 = undefined;
+    s.handlers___89443 = undefined;
+    s.i___89452 = undefined;
+    s.handler___89458 = undefined;
+    s.sprite___89462 = undefined;
     if (s.lambdaArgs) {
       s.arg0 = (s.lambdaArgs[0]);
       s.lambdaArgs = null;
     }
     r0 = pxsim_String_.mkEmpty();
     s.tmp_1 = r0;
-    if ((globals.stateNamespace___86368) && (globals.stateNamespace___86368).vtable) {
+    if ((globals.stateNamespace___89244) && (globals.stateNamespace___89244).vtable) {
     setupResume(s, 5);
-    pxsim_String__stringConv(globals.stateNamespace___86368);
+    pxsim_String__stringConv(globals.stateNamespace___89244);
     checkResumeConsumed();
     return;
-    } else { s.retval = (globals.stateNamespace___86368) + ""; }
+    } else { s.retval = (globals.stateNamespace___89244) + ""; }
   case 5:
     r0 = s.retval;
     s.tmp_2 = r0;
     r0 = pxsim_String__concat(s.tmp_1, s.tmp_2);
     s.tmp_0 = r0;
     r0 = pxsim_String__concat(s.tmp_0, "_on_status_value_zero");
-    s.dataKey___86555 = (r0);
+    s.dataKey___89435 = (r0);
     s.tmp_3 = game_currentScene__P48967_mk(s);
     s.callLocIdx = 68; s.pc = 6; return s.tmp_3;
   case 6:
@@ -1532,7 +1532,7 @@ switch (step) {
     s.tmp_2 = r0;
     r0 = s.tmp_2.fields["_data"];
     s.tmp_1 = r0;
-    r0 = pxsim_pxtrt.mapGetGeneric(s.tmp_1, s.dataKey___86555);
+    r0 = pxsim_pxtrt.mapGetGeneric(s.tmp_1, s.dataKey___89435);
     s.tmp_0 = r0;
     r0 = pxsim_numops_toBool(s.tmp_0);
     if (!r0) { step = 1; continue; }
@@ -1543,58 +1543,58 @@ switch (step) {
   case 2:
     // jmp value (already in r0)
     s.tmp_4 = r0;
-    s.handlers___86563 = (s.tmp_4);
-    s.i___86572 = (0);
+    s.handlers___89443 = (s.tmp_4);
+    s.i___89452 = (0);
   case 3:
-    s.tmp_1 = r0 = s.i___86572;
-    r0 = pxsim_Array__length(s.handlers___86563);
+    s.tmp_1 = r0 = s.i___89452;
+    r0 = pxsim_Array__length(s.handlers___89443);
     s.tmp_2 = r0;
     r0 = (s.tmp_1 < s.tmp_2);
     s.tmp_0 = r0;
     r0 = pxsim_numops_toBoolDecr(s.tmp_0);
     if (!r0) { step = 4; continue; }
-    r0 = pxsim_Array__getAt(s.handlers___86563, s.i___86572);
-    s.handler___86578 = (r0);
+    r0 = pxsim_Array__getAt(s.handlers___89443, s.i___89452);
+    s.handler___89458 = (r0);
     s.tmp_0 = StatusBarSprite_spriteAttachedTo__P50372_mk(s);
     s.tmp_0.arg0 = s.arg0;
     s.callLocIdx = 70; s.pc = 7; return s.tmp_0;
   case 7:
     r0 = s.retval;
-    s.sprite___86582 = (r0);
+    s.sprite___89462 = (r0);
     s.tmp_0 = lambda_3_mk(s);
-    s.tmp_0.argL = s.handler___86578;
-    s.tmp_0.arg0 = s.sprite___86582;
-    r0 = s.sprite___86582.fields["_kind"];
+    s.tmp_0.argL = s.handler___89458;
+    s.tmp_0.arg0 = s.sprite___89462;
+    r0 = s.sprite___89462.fields["_kind"];
     s.tmp_0.arg1 = r0;
     setupLambda(s.tmp_0, s.tmp_0.argL);
     s.callLocIdx = 72; s.pc = 8; return s.tmp_0;
   case 8:
     r0 = s.retval;
-    r0 = (s.i___86572 + 1);
-    s.i___86572 = (r0);
+    r0 = (s.i___89452 + 1);
+    s.i___89452 = (r0);
     { step = 3; continue; }
   case 4:
     r0 = undefined;
     return leave(s, r0)
   default: oops()
 } } }
-shooting_gallery_inline__P86553.info = {"start":4465,"length":428,"line":121,"column":44,"endLine":129,"endColumn":5,"fileName":"shooting-gallery-pack.ts","functionName":"inline","argumentNames":["statusbar"]}
+shooting_gallery_inline__P89433.info = {"start":4502,"length":428,"line":122,"column":44,"endLine":130,"endColumn":5,"fileName":"shooting-gallery-pack.ts","functionName":"inline","argumentNames":["statusbar"]}
 
-function shooting_gallery_inline__P86553_mk(s) {
+function shooting_gallery_inline__P89433_mk(s) {
     checkStack(s.depth);
     return {
-        parent: s, fn: shooting_gallery_inline__P86553, depth: s.depth + 1,
+        parent: s, fn: shooting_gallery_inline__P89433, depth: s.depth + 1,
         pc: 0, retval: undefined, r0: undefined, overwrittenPC: false, lambdaArgs: null,
   tmp_0: undefined,
   tmp_1: undefined,
   tmp_2: undefined,
   tmp_3: undefined,
   tmp_4: undefined,
-  dataKey___86555: undefined,
-  handlers___86563: undefined,
-  i___86572: undefined,
-  handler___86578: undefined,
-  sprite___86582: undefined,
+  dataKey___89435: undefined,
+  handlers___89443: undefined,
+  i___89452: undefined,
+  handler___89458: undefined,
+  sprite___89462: undefined,
   arg0: undefined,
 } }
 
@@ -45059,7 +45059,7 @@ const sprites_BaseSpriteSayRenderer__C48181_VT = mkVTable({
   },
 });
 
-const breakpoints = setupDebugger(1, ["stateNamespace___86368"])
+const breakpoints = setupDebugger(1, ["stateNamespace___89244"])
 
-return _main___P86760
+return _main___P89640
 })
