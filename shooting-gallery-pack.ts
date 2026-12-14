@@ -78,11 +78,12 @@ namespace shooting_gallery {
     //% group="ステータスバー"
     //% weight=94
     export function setStatusBarToSprite(sprite: Sprite, width: number = 20, height: number = 4, offset: number = 4, fill: number = 7, background: number = 2, transition: number = 3) {
-        let statusbar = statusbars.create(width, height, StatusBarKind.Health)
-        statusbar.attachToSprite(sprite)
-        statusbar.setOffsetPadding(0, offset)
-        statusbar.setStatusBarFlag(StatusBarFlag.SmoothTransition, true)
-        statusbar.setColor(fill, background, transition)
+        let statusbar = statusbars.create(width, height, StatusBarKind.Health);
+        statusbar.attachToSprite(sprite);
+        statusbar.setOffsetPadding(0, offset);
+        statusbar.setStatusBarFlag(StatusBarFlag.SmoothTransition, true);
+        statusbar.setColor(fill, background, transition);
+        statusbar.z = sprite.z;
     }
 
     /**
