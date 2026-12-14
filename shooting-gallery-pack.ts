@@ -12,18 +12,16 @@ namespace shooting_gallery {
     const stateNamespace = "__shooting_gallery_pack";
 
     /**
-     * 射的の弾を発射する
+     * スプライトから射的の弾を発射する
      */
-    //% block="射的の弾を発射する 位置 x: %x y: %y タイプ: %kind=spritekind フレーム %frames=animation_editor 間隔 (ms) %frameInterval=timePicker"
+    //% block="スプライト%sprite=variables_get(mySprite) から射的の弾を発射する タイプ: %kind=spritekind フレーム %frames=animation_editor 間隔 (ms) %frameInterval=timePicker"
     //% kind.defl=Bullet
-    //% x.defl = 0
-    //% y.defl = 0
     //% frameInterval.defl = 500
     //% group="射的"
     //% weight=100
-    export function shootBullet(x: number, y: number, kind: number, frames: Image[], frameInterval: number) {
+    export function shootBullet(sprite: Sprite, kind: number, frames: Image[], frameInterval: number) {
         const s = sprites.create(frames.length > 0 ? frames[0] : img``, kind);
-        s.setPosition(x, y);
+        s.setPosition(sprite.x, sprite.y);
         animation.runImageAnimation(s, frames, frameInterval, false);
         control.setInterval(
             () => {
